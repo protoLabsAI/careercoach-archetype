@@ -41,7 +41,7 @@ The persona is protoAgent's `career-coach` soul preset:
 
 | plugin | source | role |
 |---|---|---|
-| `careercoach` | [careercoach-plugin](https://github.com/protoLabsAI/careercoach-plugin), floor `v0.13.4` | First-run onboarding, profile, role discovery, inbox, pipeline, apply kits, interview prep, and the **Career Coach** view |
+| `careercoach` | [careercoach-plugin](https://github.com/protoLabsAI/careercoach-plugin), `v0.18.0` or a later 0.18 release | First-run onboarding, profile, role discovery, inbox, pipeline, apply kits, interview prep, and the **Career Coach** view |
 | `artifact` | builtin | Renders CVs and cover letters |
 | `notes` | builtin | Ideas and loose ends between sessions |
 | `agent_browser` | builtin | `browser_open` and `browser_pdf` turn the tailored resume into the kit's PDF. The bundle turns browser fill on for Greenhouse and Ashby, and the submit gate still blocks any submit click until you approve it |
@@ -60,9 +60,7 @@ not changed by this bundle update. The agent inherits the host's model connectio
 
 ## Create an agent
 
-**Core floor: protoAgent ≥ 0.34.0.** Career Coach declares
-`min_protoagent_version: 0.34.0`; the loader refuses it on older cores. The bundle
-targets `0.224.0` for verification. Bundles cannot enforce a core floor themselves.
+**Needs protoAgent 0.231.0 or later.** An older one refuses to load the Career Coach plugin.
 
 The `career-coach` soul preset ships with the protoAgent PR adding the catalog row.
 On older cores without that preset, `soul_preset` falls back to the base persona.
@@ -124,9 +122,6 @@ that ship it; otherwise supply the persona explicitly.
 5. Pick a role and request an apply kit. Review the tailored resume, cover letter,
    and answers, then fill and submit the application yourself.
 
-`v0.13.4` is the first release with first-run onboarding (S5a), a per-agent workspace,
-kit validation and the grounding check all in place.
-
 ## Optional JSearch API key
 
 No API key is needed to start. With `jobs_provider: auto`, an empty `jobs_api_key`
@@ -139,7 +134,7 @@ out of the bundle manifest. Targets and location constraints remain yours to con
 
 External members pin release tags. On core ≥ 0.146, each pin is a **floor**: installs
 take the newest compatible release (caret semantics; for 0.x, the minor is the
-boundary). The `v0.13.4` floor admits compatible `0.13.x` releases.
+boundary). The `v0.18.0` floor admits later `0.18.x` releases.
 
 The shared scripts and workflow are copied verbatim from
 [brand-launch-archetype](https://github.com/protoLabsAI/brand-launch-archetype/tree/27b0775c34859203718ba221c43a32236968a62d).

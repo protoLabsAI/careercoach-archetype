@@ -9,8 +9,8 @@
 # Browser fill is on for Greenhouse and Ashby by default, and still never submits
 # without the operator's approval.
 #
-# CORE FLOOR — protoAgent >= 0.34.0 (bundles carry no min-version, so stated here):
-#   * careercoach declares `min_protoagent_version: 0.34.0`; the loader refuses
+# CORE FLOOR — protoAgent >= 0.231.0 (bundles carry no min-version, so stated here):
+#   * careercoach declares `min_protoagent_version: 0.231.0`; the loader refuses
 #     it on older cores.
 #   * The `career-coach` preset ships with the protoAgent PR adding the catalog
 #     row. Older cores without it fall back to the base persona; pass the persona
@@ -27,7 +27,7 @@
 id: careercoach-archetype
 name: Career Coach
 # Bundle release version; protoAgent's bundle loader ignores it.
-version: 0.1.0
+version: 0.2.0
 description: >-
   A job-hunt copilot — paste your resume, get a profile and fresh roles in minutes;
   triage an inbox, track a pipeline, and get an apply kit (tailored resume, cover
@@ -35,10 +35,10 @@ description: >-
 
 # The core version targeted by this pin set (ADR 0049): metadata, not enforced.
 # The verify workflow checks a fresh core checkout. See CORE FLOOR above.
-verified_against: 0.224.0
+verified_against: 0.274.1
 
 plugins:
-  - { id: careercoach, url: https://github.com/protoLabsAI/careercoach-plugin, ref: v0.13.4 }  # first-run onboarding (S5a), per-agent workspace, kit checks
+  - { id: careercoach, url: https://github.com/protoLabsAI/careercoach-plugin, ref: v0.18.0 }  # first-run onboarding (S5a), per-agent workspace, kit checks
   - { id: artifact, builtin: true }   # renders CVs / cover letters
   - { id: notes,    builtin: true }   # ideas and loose ends between sessions
   - { id: agent_browser, builtin: true }  # browser_open + browser_pdf turn the resume into the kit's PDF
