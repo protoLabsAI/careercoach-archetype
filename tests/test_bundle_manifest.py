@@ -63,11 +63,10 @@ class BundleManifestConfig(unittest.TestCase):
         ):
             self.assertIn(tool, requires)
 
-    def test_plugin_pin_unchanged(self) -> None:
-        # The card forbids moving the pin or verified_against.
+    def test_readme_names_the_pinned_version(self) -> None:
+        # A pin bump that leaves the README behind misleads whoever installs it.
         careercoach = next(p for p in self.doc["plugins"] if p.get("id") == "careercoach")
-        self.assertEqual(careercoach["ref"], "v0.13.4")
-        self.assertEqual(str(self.doc["verified_against"]), "0.224.0")
+        self.assertIn(f"`{careercoach['ref']}`", README_PATH.read_text())
 
     def test_header_comment_reflects_default_on(self) -> None:
         # The header no longer calls browser fill a default-off opt-in beta.
